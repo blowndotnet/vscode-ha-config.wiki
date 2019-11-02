@@ -1,1 +1,1 @@
-[/src/language-service/src/schemas](src/language-service/src/schemas)
+[/src/language-service/src/schemas](src/language-service/src/schemas/homeassistant.ts)
