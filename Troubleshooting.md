@@ -24,4 +24,4 @@ A couple of FAQ's
 
 3. **I get errors on my configuration but they're wrong**
 
-   Fix this schema or logic yourself (read more) or create an Issue in this repository
+   Fix this schema or logic yourself ([read more](https://github.com/keesschollaart81/vscode-home-assistant/wiki/HowTo:-Update-the-schema's)) or create an Issue in this repository
