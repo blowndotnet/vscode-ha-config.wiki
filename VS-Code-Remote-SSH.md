@@ -1,4 +1,4 @@
-VS Code allows you to connect to a remote (file) system over SSH via a [VS Code Extension](https://code.visualstudio.com/docs/remote/ssh)
+VS Code allows you to connect to a remote (file) system over SSH via the [VS Code Remote SSH Extension](https://code.visualstudio.com/docs/remote/ssh)
 
 ![](https://code.visualstudio.com/assets/docs/remote/ssh/architecture-ssh.png)
 
