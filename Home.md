@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/jlusky/vscode-ha-config/dev/assets/header.png" width="720" alt="HA Config - Home Assistant Configuration for Visual Studio Code"/>
+</p>
+
 Welcome to the HA Config wiki!
 
 HA Config - Home Assistant Configuration is a VS Code extension for editing Home Assistant configuration. It's a fork of [keesschollaart81/vscode-home-assistant](https://github.com/keesschollaart81/vscode-home-assistant), and these pages started as a copy of that project's wiki.
