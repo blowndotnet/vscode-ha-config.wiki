@@ -16,5 +16,5 @@ HA Config - Home Assistant Configuration is a VS Code extension for editing Home
 
 ## Contributing
 
-- [How to update the schemas](HowTo:-Update-the-schema's)
+- [How to update the schemas](https://github.com/jlusky/vscode-ha-config/wiki/HowTo:-Update-the-schema's)
 - [Local development of this extension](Local-development-of-this-Extension)
