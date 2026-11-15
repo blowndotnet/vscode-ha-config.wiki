@@ -1,6 +1,6 @@
 # Authentication
 
-This document explains how the Home Assistant VS Code extension securely manages your authentication credentials, including your Home Assistant Long-Lived Access Token and your Home Assistant instance URL.
+This document explains how the HA Config extension securely manages your authentication credentials, including your Home Assistant Long-Lived Access Token and your Home Assistant instance URL.
 
 The extension offers the following core functionalities for managing and verifying your authentication:
 
@@ -21,7 +21,7 @@ If you encounter authentication issues:
 
 ## Enhanced Security with SecretStorage
 
-Starting with v1.44.0, the Home Assistant Config Helper extension now uses VS Code's SecretStorage API to securely store your Home Assistant long-lived access token and Home Assistant instance URL. This provides enhanced security by:
+Starting with v1.44.0, the extension (then called Home Assistant Config Helper) uses VS Code's SecretStorage API to securely store your Home Assistant long-lived access token and Home Assistant instance URL. This provides enhanced security by:
 
 1. Storing your credentials in your operating system's credential manager (Keychain on macOS, Windows Credential Manager, or Secret Service API/libsecret on Linux).
 2. Keeping your credentials out of your settings.json file, which prevents accidental exposure when sharing settings or synchronizing them across devices.
