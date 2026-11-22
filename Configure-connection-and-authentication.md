@@ -1,112 +1,119 @@
 # Authentication
 
-This document explains how the HA Config extension securely manages your authentication credentials, including your Home Assistant Long-Lived Access Token and your Home Assistant instance URL.
+This page explains how the HA Config extension connects to Home Assistant, where it gets your Home Assistant instance URL and Long-Lived Access Token, and how to manage them.
 
-The extension offers the following core functionalities for managing and verifying your authentication:
+You can store one URL and token for all your workspaces, or give a workspace its own connection in its workspace settings. See [Use a different instance per workspace](#use-a-different-instance-per-workspace).
 
-- **Set Authentication**: Allows you to enter a new token and your Home Assistant instance URL, which will replace any existing credentials.
-- **Clear Authentication**: Enables you to remove the currently stored token and Home Assistant instance URL.
-- **View Authentication Details (Obscured)**: Lets you see your configured Home Assistant instance URL and a partially hidden version of your token, along with any available validity information.
-- **Test Connection**: Provides a way to directly test if the extension can connect to your Home Assistant instance using the stored credentials.
-- **Debug Authentication**: Provides detailed information about your authentication configuration, including the source of the token and Home Assistant instance URL, token validity, and connection test results.
+The extension offers these commands for managing and checking your connection:
 
-## Troubleshooting Connection Issues
+- **Manage Home Assistant Authentication**: set or clear the stored URL and token, view them (obscured), or test the connection.
+- **Test Home Assistant Connection**: checks that the extension can reach your Home Assistant instance with the credentials it's using.
+- **Debug Home Assistant Authentication**: shows where the URL and token come from, whether the token is valid, and the result of a connection test.
+- **Repair Home Assistant Authentication Configuration**: moves credentials left in your user settings into secure storage.
 
-If you encounter authentication issues:
+## Where the URL and token come from
 
-1. Use the "Debug Home Assistant Authentication" command to identify which token and Home Assistant instance URL source is being used
-2. Check if your token has expired (JWT tokens have an expiration date)
-3. Verify that the correct Home Assistant instance URL is configured
-4. For TLS certificate issues, try enabling the "Ignore Certificates" option in settings
+**In a trusted workspace that sets `vscode-ha-config.hostUrl` or `vscode-ha-config.longLivedAccessToken` in its workspace settings**, both come from the workspace settings. Nothing else is used, even if one of them is missing. That way your stored token is never sent to a URL the workspace chose, or the other way round. If the workspace sets only one of them, the extension warns you and links to the workspace settings.
 
-## Enhanced Security with SecretStorage
+**Otherwise**, the extension looks up the URL and the token separately, in this order, and uses the first one it finds:
 
-Starting with v1.44.0, the extension (then called Home Assistant Config Helper) uses VS Code's SecretStorage API to securely store your Home Assistant long-lived access token and Home Assistant instance URL. This provides enhanced security by:
+1. **VS Code SecretStorage** (most secure): the credentials you stored with **Manage Home Assistant Authentication**. They're kept in your operating system's credential store and used in every workspace.
+2. **Environment variables**: `HASS_SERVER` for the URL, and `HASS_TOKEN` (or `SUPERVISOR_TOKEN`) for the token.
+3. **User settings**: `vscode-ha-config.hostUrl` and `vscode-ha-config.longLivedAccessToken` in your user `settings.json`. This is the legacy method. These values are moved to SecretStorage automatically.
 
-1. Storing your credentials in your operating system's credential manager (Keychain on macOS, Windows Credential Manager, or Secret Service API/libsecret on Linux).
-2. Keeping your credentials out of your settings.json file, which prevents accidental exposure when sharing settings or synchronizing them across devices.
+Workspace settings are ignored while a workspace is untrusted (Restricted Mode). When you trust the workspace, the extension switches to the workspace's connection straight away.
 
-## Credential Sources (Priority Order)
+## Use a different instance per workspace
 
-The extension checks for tokens and URLs in the following order:
+If you work on configurations for more than one Home Assistant instance, you can point each workspace at its own instance:
 
-1. **VS Code SecretStorage** (most secure): Credentials stored in the system's secure credential store
-2. **Environment Variables**: `HASS_TOKEN`, `SUPERVISOR_TOKEN`, and `HASS_SERVER` (for the Home Assistant instance URL)
-3. **settings.json**: Legacy storage method (least secure, will be automatically migrated)
+1. Open the workspace settings: run **Preferences: Open Workspace Settings (JSON)** from the Command Palette.
+2. Add both the URL and the token:
 
-## Environment Variables Support
+   ```json
+   {
+     "vscode-ha-config.hostUrl": "http://homeassistant.local:8123",
+     "vscode-ha-config.longLivedAccessToken": "<your long-lived access token>"
+   }
+   ```
 
-You can use the following environment variables:
+3. Make sure you trust the workspace. Workspace settings aren't used in Restricted Mode.
 
-- `HASS_TOKEN`: Your Home Assistant long-lived access token
-- `SUPERVISOR_TOKEN`: For Home Assistant OS/Supervised installations
-- `HASS_SERVER`: Your Home Assistant instance URL
+Things to know:
 
-When running in the Home Assistant OS/Supervised environment, the extension will automatically use the Supervisor API if `SUPERVISOR_TOKEN` is set.
+- **Set both values.** When the workspace sets either one, both come from the workspace, and your stored credentials aren't used there.
+- **Keep the token out of version control.** The workspace `settings.json` (in the `.vscode` folder) is plain text. Add `.vscode/settings.json` to your `.gitignore` if the folder is a Git repository.
+- **Workspace settings stay where they are.** Only your user settings are moved to SecretStorage. The workspace's URL and token are never copied into SecretStorage or used by other workspaces.
+- **The stored credentials are separate.** In a workspace with its own connection, **Set Token** warns you that it changes the stored credentials used by other workspaces, and offers to open the workspace settings instead.
 
-## How Authentication Migration Works
+To go back to your stored credentials, remove both settings from the workspace settings.
 
-When you upgrade to version 1.44.0 or later:
+## Environment variables
 
-1. The extension will automatically migrate any existing token and Home Assistant instance URL from your settings.json to secure storage.
-2. You'll receive a notification confirming that the authentication details have been securely migrated.
-3. The authentication entries in settings.json will be cleared to prevent duplication.
+You can use these environment variables:
 
-## Managing Your Authentication
+- `HASS_SERVER`: your Home Assistant instance URL.
+- `HASS_TOKEN`: your Home Assistant Long-Lived Access Token.
+- `SUPERVISOR_TOKEN`: set automatically when running in the Home Assistant OS/Supervised environment (for example, the Studio Code Server add-on). If no URL is set, the extension then uses the Supervisor API at `http://supervisor/core`.
 
-You can manage your Home Assistant authentication details directly within VS Code using the Command Palette.
+Environment variables are only used when SecretStorage has no value, and never in a workspace that sets its own connection.
 
-### Accessing Authentication Commands
+## Managing your stored credentials
 
-1. **Open the Command Palette**: Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS).
-2. **Search for Authentication Commands**: Type `Home Assistant: Manage Home Assistant Authentication` and select it from the list.
-3. **Choose an Action**: You will be presented with several options:
+1. **Open the Command Palette**: press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS).
+2. **Run** `Home Assistant: Manage Home Assistant Authentication`.
+3. **Choose an action**:
 
-    - **Set Authentication**:
-        1. Select this option to provide a new Home Assistant Long-Lived Access Token and your Home Assistant instance URL.
-        2. You will be prompted to enter your Home Assistant instance URL first (e.g., `http://homeassistant.local:8123` or `https://your_domain.duckdns.org`).
-        3. Next, you will be prompted to paste your Long-Lived Access Token.
-        4. These details will be securely stored and will replace any existing credentials.
+    - **Set Home Assistant Instance URL**: enter your instance URL (for example, `http://homeassistant.local:8123` or `https://your_domain.duckdns.org`). It's stored securely.
 
-    - **Clear Authentication**:
-        1. Select this option to remove any currently stored Home Assistant token and Home Assistant instance URL from VS Code's secure storage.
-        2. You will be asked for confirmation before the credentials are deleted.
+    - **Set Token**:
+        1. You're asked for your Home Assistant instance URL first, so the token is always stored with the instance it belongs to.
+        2. Next, paste your Long-Lived Access Token.
+        3. The URL and token are stored together. If you cancel either prompt, or storing fails, the stored URL and token are left unchanged.
 
-    - **View Authentication Details (Obscured)**:
-        1. Select this option to display your currently stored Home Assistant instance URL and a partially obscured version of your access token.
-        2. This helps you verify which credentials the extension is using without fully exposing your sensitive token.
-        3. Information about token validity (if applicable and decodable from the token) may also be shown.
+    - **Clear Token** / **Clear Home Assistant Instance URL**: removes the stored token or URL from secure storage, after you confirm.
 
-### Testing Your Connection
+    - **View Auth Details (Obscured)**: shows the URL in use and a partially hidden version of the token, so you can check which credentials the extension is using without exposing the token.
 
-After setting or if you suspect issues, you can test the connection:
+    - **Test Connection**: tests the connection with the credentials in use (see below).
 
-1. **Open the Command Palette**: Press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS).
-2. **Search for the Test Command**: Type `Home Assistant: Test Home Assistant Connection` and select it.
-3. **View Results**: The extension will attempt to connect to your Home Assistant instance using the stored credentials.
-    - You'll receive a notification indicating whether the connection was successful or if an error occurred.
+These actions change the credentials in SecretStorage. In a workspace with its own connection, edit the workspace settings instead.
 
-## Advanced Authentication Management
+## Testing your connection
 
-For more detailed troubleshooting, the extension offers these commands, also accessible via the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P`):
+1. **Open the Command Palette**: press `Ctrl+Shift+P` (Windows/Linux) or `Cmd+Shift+P` (macOS).
+2. **Run** `Home Assistant: Test Home Assistant Connection`.
+3. **View the result**: the extension connects with the credentials it's using (the workspace's own, or your stored ones) and tells you whether the connection worked. If the URL or token is missing, it offers to set it. If a workspace sets only one of them, it tells you to fix the workspace settings.
 
-1. **Home Assistant: Debug Home Assistant Authentication**:
-    - **How to run**: Open the Command Palette, type `Home Assistant: Debug Home Assistant Authentication`, and select it.
-    - **What it does**: This command provides a detailed report in the Output panel. The report includes:
-        - The source of the currently active token and Home Assistant instance URL (e.g., SecretStorage, environment variables).
-        - Details about the token itself (e.g., if it's a JWT, its expiration).
-        - Results of a connection test to your Home Assistant instance.
-    - **Use this to**: Understand exactly what credentials the extension is attempting to use and diagnose connection problems.
+## Advanced authentication management
 
-2. **Home Assistant: Repair Home Assistant Authentication Configuration**:
-    - **How to run**: Open the Command Palette, type `Home Assistant: Repair Home Assistant Authentication Configuration`, and select it.
-    - **What it does**: This command attempts to automatically resolve common issues, such as:
-        - Ensuring credentials are correctly stored in SecretStorage.
-        - Assisting with the migration process if it didn't complete correctly.
-    - **Use this if**: You suspect your authentication details are not stored correctly or if you've had issues after an update.
+1. **Home Assistant: Debug Home Assistant Authentication**
+    - Writes a report to the Output panel. It shows where the URL and token come from (workspace settings, SecretStorage, environment variables or user settings), details about the token (such as its expiry, if it's a JWT), and the result of a connection test.
+    - Use it to see exactly which credentials the extension is using and to diagnose connection problems.
 
-## Security Considerations
+2. **Home Assistant: Repair Home Assistant Authentication Configuration**
+    - Moves a URL or token left in your user settings into SecretStorage and removes it from your user settings. It doesn't touch workspace settings.
+    - Use it if your credentials don't seem to be stored correctly, or you had problems after an update.
 
-- The authentication details are only stored locally on your device in the system's secure credential storage.
-- No authentication details are transmitted to any third parties.
-- If you're using VS Code's Settings Sync feature, your authentication details will NOT be synced between devices.
+## Migrating credentials from settings
+
+Starting with v1.44.0, the extension (then called Home Assistant Config Helper) stores your URL and token with VS Code's SecretStorage API. Your credentials are kept in your operating system's credential manager (Keychain on macOS, Windows Credential Manager, or Secret Service/libsecret on Linux) instead of in `settings.json`, so they're not exposed when you share or sync your settings.
+
+If your user settings still contain a URL or token and SecretStorage doesn't have one yet, the extension moves it to SecretStorage, removes it from your user settings and shows a notification. When **Set Token** or **Set Home Assistant Instance URL** stores a new value, it also removes the old copy from your user settings, and tells you which setting to remove yourself if that fails. Workspace settings are never migrated.
+
+## Troubleshooting connection issues
+
+If you have authentication problems:
+
+1. Run **Debug Home Assistant Authentication** to see which URL and token, and from where, the extension is using.
+2. If the workspace has its own connection, check that its workspace settings set both the URL and the token, and that the workspace is trusted.
+3. Check whether your token has expired (JWT tokens have an expiry date).
+4. Check that the right Home Assistant instance URL is configured.
+5. For TLS certificate problems, try enabling the `vscode-ha-config.ignoreCertificates` setting.
+
+## Security considerations
+
+- Stored credentials are kept only on your device, in your operating system's credential store.
+- No authentication details are sent to any third party.
+- If you use VS Code's Settings Sync, your stored credentials are NOT synced between devices.
+- A token in a workspace's settings is stored in plain text in that workspace's `.vscode/settings.json`. Keep that file out of version control and don't share it.
