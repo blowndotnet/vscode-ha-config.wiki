@@ -109,7 +109,10 @@ If you have authentication problems:
 2. If the workspace has its own connection, check that its workspace settings set both the URL and the token, and that the workspace is trusted.
 3. Check whether your token has expired (JWT tokens have an expiry date).
 4. Check that the right Home Assistant instance URL is configured.
-5. For TLS certificate problems, try enabling the `vscode-ha-config.ignoreCertificates` setting.
+5. For TLS certificate problems:
+    - If Home Assistant's certificate comes from your own or your company's certificate authority, trust it in your operating system. The extension trusts the certificate authorities your operating system trusts, unless you turn off `vscode-ha-config.useSystemCertificates`.
+    - As a last resort, turn on `vscode-ha-config.ignoreCertificates`. It accepts any certificate, so the connection is no longer protected from someone in between.
+6. Check the **Home Assistant Language Server** and **Home Assistant Auth** logs in the Output panel (`View > Output`).
 
 ## Security considerations
 

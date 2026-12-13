@@ -1,5 +1,18 @@
-Since we cannot directly reuse the schema's from Home Assistant (they're in Python), this repository contains a 'copy' of the most used schema's... In Typescript. This means that every time Home Assistant updates their schema's, they have to be updated here as well. So let's quickly go through that process;
+Home Assistant's own schemas are written in Python, so they can't be used directly. Instead, this repository keeps a copy of the most used ones, written as TypeScript types. Every time Home Assistant changes a schema, it has to be updated here as well.
 
-Find all the typings in the [src/language-service/src/schemas/](https://github.com/jlusky/vscode-ha-config/tree/dev/src/language-service/src/schemas) folder. They're logically grouped by domain. Create or update the missing classes/properties in one of the Typescript files.
+## Update a schema
 
-These Typescript files need to be transformed to JSON schema's, these JSON schema files are not part of the codebase. To test your changes, they need to be generated locally at least once. Because this generation takes ±10 seconds, this happens only the first time when running `npm run compile`. To re-run this generation (to test updates of the typescript files) run `npm run schema`.
+The types are in the [src/language-service/src/schemas/](https://github.com/jlusky/vscode-ha-config/tree/dev/src/language-service/src/schemas) folder, grouped by domain: integrations in `integrations/`, dashboards in `lovelace/`. Add or change the types and properties in the right file. Comments on a property become its documentation in the editor, and `@TJS-…` tags add JSON schema details such as a `@TJS-pattern`.
+
+`src/language-service/src/schemas/mappings.json` says which type is used for which file or integration. Each mapped type must be declared in exactly one file: when another file declares a type with the same name, the generator stops with an error, because otherwise it could pick the wrong one.
+
+## Generate the JSON schemas
+
+The TypeScript types are turned into JSON schemas in `src/language-service/src/schemas/json/`. That folder isn't in the repository, so the schemas are generated locally:
+
+- `npm run compile` (and `npm run bundle`) generate them only when a schema file is newer than the generated ones.
+- `npm run schema` always generates all of them.
+
+## Test
+
+Add a test in `src/test/suite/` that checks a valid example passes and an invalid one fails, and run `npm test`. See [Local development of this extension](Local-development-of-this-Extension).
