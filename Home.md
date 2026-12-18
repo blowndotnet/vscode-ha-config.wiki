@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/jlusky/vscode-ha-config/dev/assets/header.png" width="720" alt="HA Config - Home Assistant Configuration for Visual Studio Code"/>
+  <img src="https://raw.githubusercontent.com/blowndotnet/vscode-ha-config/dev/assets/header.png" width="720" alt="HA Config - Home Assistant Configuration for Visual Studio Code"/>
 </p>
 
 Welcome to the HA Config wiki!
@@ -16,5 +16,5 @@ HA Config - Home Assistant Configuration is a VS Code extension for editing Home
 
 ## Contributing
 
-- [How to update the schemas](https://github.com/jlusky/vscode-ha-config/wiki/HowTo:-Update-the-schema's)
+- [How to update the schemas](https://github.com/blowndotnet/vscode-ha-config/wiki/HowTo:-Update-the-schema's)
 - [Local development of this extension](Local-development-of-this-Extension)

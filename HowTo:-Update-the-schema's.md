@@ -2,7 +2,7 @@ Home Assistant's own schemas are written in Python, so they can't be used direct
 
 ## Update a schema
 
-The types are in the [src/language-service/src/schemas/](https://github.com/jlusky/vscode-ha-config/tree/dev/src/language-service/src/schemas) folder, grouped by domain: integrations in `integrations/`, dashboards in `lovelace/`. Add or change the types and properties in the right file. Comments on a property become its documentation in the editor, and `@TJS-…` tags add JSON schema details such as a `@TJS-pattern`.
+The types are in the [src/language-service/src/schemas/](https://github.com/blowndotnet/vscode-ha-config/tree/dev/src/language-service/src/schemas) folder, grouped by domain: integrations in `integrations/`, dashboards in `lovelace/`. Add or change the types and properties in the right file. Comments on a property become its documentation in the editor, and `@TJS-…` tags add JSON schema details such as a `@TJS-pattern`.
 
 `src/language-service/src/schemas/mappings.json` says which type is used for which file or integration. Each mapped type must be declared in exactly one file: when another file declares a type with the same name, the generator stops with an error, because otherwise it could pick the wrong one.
 

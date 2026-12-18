@@ -6,7 +6,7 @@ A couple of FAQs
 
    Otherwise, set the language to 'Home Assistant' with the language picker:
 
-   <img src="https://raw.githubusercontent.com/jlusky/vscode-ha-config/dev/assets/select_language.png" width="250"/>
+   <img src="https://raw.githubusercontent.com/blowndotnet/vscode-ha-config/dev/assets/select_language.png" width="250"/>
 
    or for the whole folder, in a `.vscode/settings.json` file in your Home Assistant configuration folder:
 
@@ -22,17 +22,17 @@ A couple of FAQs
 
 2. **How do I open files on my remote Home Assistant host?**
 
-   [Read the answer here](https://github.com/jlusky/vscode-ha-config/wiki/Your-config,-local-or-remote%3F)
+   [Read the answer here](https://github.com/blowndotnet/vscode-ha-config/wiki/Your-config,-local-or-remote%3F)
 
 3. **I get errors on my configuration but they're wrong**
 
-   Check whether they come from the YAML parser ([read more](https://github.com/jlusky/vscode-ha-config/wiki/Is-it-the-YAML-parser%3F)). Otherwise fix the schema yourself ([read more](https://github.com/jlusky/vscode-ha-config/wiki/HowTo:-Update-the-schema's)) or [create an issue](https://github.com/jlusky/vscode-ha-config/issues/new/choose).
+   Check whether they come from the YAML parser ([read more](https://github.com/blowndotnet/vscode-ha-config/wiki/Is-it-the-YAML-parser%3F)). Otherwise fix the schema yourself ([read more](https://github.com/blowndotnet/vscode-ha-config/wiki/HowTo:-Update-the-schema's)) or [create an issue](https://github.com/blowndotnet/vscode-ha-config/issues/new/choose).
 
-   If the error is about an entity, area, device or other ID that exists somewhere else, for example on another instance, you can silence it with a comment. See [Ignoring validation warnings](https://github.com/jlusky/vscode-ha-config#ignoring-validation-warnings) in the README.
+   If the error is about an entity, area, device or other ID that exists somewhere else, for example on another instance, you can silence it with a comment. See [Ignoring validation warnings](https://github.com/blowndotnet/vscode-ha-config#ignoring-validation-warnings) in the README.
 
 4. **I can't connect to Home Assistant**
 
-   See [Configure connection and authentication](https://github.com/jlusky/vscode-ha-config/wiki/Configure-connection-and-authentication#troubleshooting-connection-issues).
+   See [Configure connection and authentication](https://github.com/blowndotnet/vscode-ha-config/wiki/Configure-connection-and-authentication#troubleshooting-connection-issues).
 
 5. **Where do I find the logs?**
 
